@@ -1,0 +1,27 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "ann"
+version = "0.1.0"
+description = "Python workflow for training CNN"
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "PyYAML>=6.0",
+    "pydantic",
+]
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+ann-pre   = "ann.scripts.preprocessing:main"
+ann-train = "ann.scripts.train:main"
+ann-post  = "ann.scripts.postprocessing:main"
+
