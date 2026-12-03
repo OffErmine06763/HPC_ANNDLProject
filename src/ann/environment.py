@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import torch
 
 
 class Environment:
@@ -13,6 +14,10 @@ class Environment:
     configs_pre_dir: Path
     configs_post_dir: Path
     configs_train_dir: Path
+
+    seed = 42
+    device: torch.device
+    palette = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948']
 
     def initialize(self):
         self.base_dir = Path(os.getcwd())

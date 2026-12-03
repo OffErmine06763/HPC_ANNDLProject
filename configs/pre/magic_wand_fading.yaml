@@ -1,0 +1,16 @@
+src: "orig"
+dst: "wand_faded"
+desc: "Train and test sets without aliens and with magic wand fading"
+
+train:
+  remove: [ "aliens.txt" ]
+  transforms:
+    - magic_wand:
+        tolerance: 150
+        decay: 0.02
+
+test:
+  transforms:
+    - magic_wand:
+        tolerance: 150
+        decay: 0.02

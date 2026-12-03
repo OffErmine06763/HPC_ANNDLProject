@@ -64,12 +64,14 @@ def _process_images(input_dir: Path, output_dir: Path, workflow: PreWorkflowCfg,
 def do_preprocessing(config: PreprocessingCfg):
     src_dir = environment.images_dir / config.src
     dst_dir = environment.images_dir / config.dst
+    dst_dir.mkdir(parents=True, exist_ok=True)
     delete_dir_content(dst_dir)
 
-    workflow = config.train if config.train is not None else PreWorkflowCfg()
-    _process_images(src_dir / "train", dst_dir / "train", workflow, "train_", True)
-    workflow = config.test if config.test is not None else PreWorkflowCfg()
-    _process_images(src_dir / "test", dst_dir / "test", workflow, "test_", False)
+
+    if config.train and not config.train.skip:
+        _process_images(src_dir / "train", dst_dir / "train", config.train, "train_", True)
+    if config.test and not config.test.skip:
+       _process_images(src_dir / "test", dst_dir / "test", config.test, "test_", False)
 
     with open(dst_dir / "description.txt", "w") as file:
         file.write(config.desc)

@@ -7,6 +7,7 @@ from pydantic import ValidationError
 
 from ann.config.config_error import ConfigurationError
 from ann.config.config_pre import PreprocessingCfg
+from ann.config.config_train import TrainingCfg
 from ann.environment import environment
 
 
@@ -36,6 +37,27 @@ def load_preprocessing_config(conf_path_rel: Path) -> PreprocessingCfg:
 
     try:
         config = PreprocessingCfg.model_validate(_read_yaml(path))
+    except ValidationError as e:
+        errors = e.errors()
+
+        formatted_errors = "\n".join(
+            f"  - Field: {'.'.join(str(loc) for loc in error['loc'])}\n"
+            f"    Error: {error['msg']}"
+            for error in errors
+        )
+
+        raise ConfigurationError(f"Configuration files did NOT pass validation:\n{formatted_errors}") from e
+
+    return config
+
+
+def load_train_config(conf_path_rel: Path) -> TrainingCfg:
+    path = environment.configs_train_dir / conf_path_rel
+    if not path.exists() or not path.is_file():
+        raise ConfigurationError(f"Missing configuration file {conf_path_rel}")
+
+    try:
+        config = TrainingCfg.model_validate(_read_yaml(path))
     except ValidationError as e:
         errors = e.errors()
 

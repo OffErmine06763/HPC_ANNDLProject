@@ -33,3 +33,9 @@ def setup_logging(verbose=False):
         ],
         force=True
     )
+
+    logging.getLogger("matplotlib").setLevel(logging.WARNING)
+    logging.getLogger("PIL").setLevel(logging.WARNING)
+    logging.getLogger("httpcore2.http11").setLevel(logging.WARNING)
+    logging.getLogger("httpcore2.connection").setLevel(logging.WARNING)
+    

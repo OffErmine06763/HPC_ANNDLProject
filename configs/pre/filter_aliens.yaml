@@ -1,16 +1,9 @@
 src: "orig"
 dst: "alienless"
-desc: "Original dataset without alien images"
+desc: "Original train set without alien images"
 
 train:
   remove: [ "aliens.txt" ]
-  transforms:
-    - magic_wand:
-        tolerance: 150
-        decay: 0.02
 
 test:
-  transforms:
-    - magic_wand:
-        tolerance: 150
-        decay: 0.02
+  skip: true

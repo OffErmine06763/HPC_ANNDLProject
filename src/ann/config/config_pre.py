@@ -19,13 +19,14 @@ class MagicWandCfg(BaseModel):
 
 
 
-class PreTransformCfg(RootModel[Union[MagicWandCfg]]):
+class PreTransformCfg(RootModel[MagicWandCfg]):
     pass
 
 
 class PreWorkflowCfg(BaseModel):
     model_config = {"frozen": True}
 
+    skip: bool = False
     remove: list[str] | None = None
     transforms: list[PreTransformCfg] | None = None
 
@@ -38,5 +39,5 @@ class PreprocessingCfg(BaseModel):
     dst: str
     desc: str
 
-    train: PreWorkflowCfg | None = PreWorkflowCfg()
-    test: PreWorkflowCfg | None = PreWorkflowCfg()
+    train: PreWorkflowCfg | None = None
+    test: PreWorkflowCfg | None = None

@@ -32,7 +32,6 @@ def main():
 
     setup_logging(True)
     logger = logging.getLogger(__name__)
-    logging.getLogger("PIL").setLevel(logging.WARNING)
     
     try:
         logger.info("Starting preprocessing")
@@ -40,6 +39,7 @@ def main():
         # Load and validate configuration
         config = load_preprocessing_config(args.config)
         logger.info("Loaded and validated \"%s\" workflow configuration", args.config)
+        logger.info("Description: %s", config.desc)
 
         do_preprocessing(config)
 
